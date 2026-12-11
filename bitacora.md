@@ -299,3 +299,43 @@ Nota: en el paso 2, deshacer revierte una creación de historial. Por eso el his
 ### Verificación frente al cálculo manual
 
 Las esperas y horas de atención coinciden con la traza manual del MiniReto 6: urgencias 8,33 min y generales 58,75 min.
+
+---
+
+## MiniReto 9: Diseño de las funciones recursivas
+
+Cada función recibe una categoría `{ nombre, servicios, subcategorias }`.
+
+### contarServicios(categoria)
+
+- **Caso base:** la categoría no tiene subcategorías. Devuelve solo la cantidad de sus servicios.
+- **Reducción:** cada subcategoría es una categoría más pequeña, así que la llamada recursiva recibe una de ellas.
+- **Combinación:** `servicios.length` más la suma de `contarServicios(sub)` para cada subcategoría.
+
+### listarCatalogo(categoria, nivel)
+
+- **Caso base:** la categoría no tiene subcategorías. Imprime sus servicios con sangría y termina.
+- **Reducción:** cada subcategoría se lista con `nivel + 1`.
+- **Combinación:** imprimir el nombre de la categoría con sangría `nivel`, luego sus servicios con sangría `nivel + 1`, luego cada subcategoría en orden. No devuelve valor; el efecto es la impresión.
+
+### profundidad(categoria)
+
+- **Caso base:** la categoría no tiene subcategorías. Profundidad 1.
+- **Reducción:** calcular la profundidad de cada subcategoría.
+- **Combinación:** 1 más el máximo de las profundidades de las subcategorías. Si no hay subcategorías, el máximo se toma como 0, así el caso base queda incluido.
+
+## Traza de la pila de llamadas: contarServicios(Cirugías)
+
+Categoría "Cirugías": 0 servicios directos y dos subcategorías (Esterilización con 2, Limpieza dental con 1).
+
+    contarServicios(Cirugías)                       pila: [Cirugías]
+    ├─ contarServicios(Esterilización)              pila: [Cirugías, Esterilización]
+    │    servicios = 2; sin subcategorías
+    │    retorna 2                                   pila: [Cirugías]
+    ├─ contarServicios(Limpieza dental)             pila: [Cirugías, Limpieza dental]
+    │    servicios = 1; sin subcategorías
+    │    retorna 1                                   pila: [Cirugías]
+    └─ combina: 0 + 2 + 1 = 3
+    retorna 3                                        pila: []
+
+Profundidad máxima de la pila: 2 marcos (Cirugías más una subcategoría).
