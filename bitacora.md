@@ -140,3 +140,19 @@ Cada nodo solo tiene una referencia hacia adelante (`siguiente`), no hacia atrá
 Pero desde `cola` no hay forma de llegar al penúltimo nodo, porque nada apunta hacia atrás. La única manera de encontrarlo es partir de `cabeza` y avanzar hasta que el `siguiente` sea la cola. Eso es O(n).
 
 Una lista doblemente enlazada (cada nodo con `anterior` y `siguiente`) resolvería esto en O(1), a costa de más memoria y más referencias que mantener.
+
+---
+
+## MiniReto 4: Lista enlazada vs. arreglo
+
+Sea n la cantidad de atenciones y k la posición consultada (de 1 a n).
+
+| Operación                  | Lista enlazada | Arreglo        | Motivo                                                                                     |
+|----------------------------|----------------|----------------|--------------------------------------------------------------------------------------------|
+| Agregar al final           | O(1)           | O(1) amortizado| La lista usa la referencia `cola`; el arreglo usa `push`, que puede redimensionar de vez en cuando |
+| Agregar al inicio          | O(1)           | O(n)           | En el arreglo hay que desplazar todos los elementos una posición                           |
+| Acceder a la atención k    | O(k) → O(n)    | O(1)           | En la lista hay que avanzar k nodos desde `cabeza`; en el arreglo se calcula la posición directamente |
+| Buscar                     | O(n)           | O(n)           | Ambas estructuras pueden tener que revisar todos los elementos si el dato no está o está al final |
+| Eliminar la primera        | O(1)           | O(n)           | En la lista basta con mover `cabeza`; en el arreglo hay que desplazar los demás elementos |
+
+**Conclusión:** la lista enlazada conviene cuando las operaciones frecuentes ocurren en los extremos (agregar al inicio, agregar al final, eliminar la primera), como sucede con el historial que se digitaliza desde papel. El arreglo conviene cuando se necesita acceder a una posición por índice, como "la atención número 5".
