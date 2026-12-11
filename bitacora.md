@@ -179,3 +179,43 @@ Sea n la cantidad de atenciones y k la posición consultada (de 1 a n).
     1. Se guarda el dato de F (Lola) para devolverlo.
     2. F = F.siguiente (ahora apunta a Toby).
     3. U no cambia, porque la cola sigue terminando en Mía.
+
+---
+
+## MiniReto 6: Traza manual de la mañana del sábado
+
+Convención: U = cola de urgencias, G = cola de generales, L = llegada.
+
+| Min | Hora  | Evento                                | Urgencias (U)      | Generales (G)           | Consultorio              |
+|-----|-------|---------------------------------------|--------------------|-------------------------|--------------------------|
+| 0   | 8:00  | Llega Toby (G). Consultorio libre     | –                  | Toby                    | Atiende Toby (8:00–8:20) |
+| 5   | 8:05  | Llega Max (G)                         | –                  | Max                     | Toby                     |
+| 10  | 8:10  | Llega Luna (U)                        | Luna               | Max                     | Toby                     |
+| 20  | 8:20  | Llega Simón (G). Termina Toby         | Luna               | Max, Simón              | Atiende Luna (8:20–8:40) |
+| 25  | 8:25  | Llega Kira (U)                        | Kira               | Max, Simón              | Luna                     |
+| 40  | 8:40  | Llega Nala (G). Termina Luna          | Kira               | Max, Simón, Nala        | Atiende Kira (8:40–9:00) |
+| 60  | 9:00  | Llega Rocky (U). Termina Kira         | Rocky              | Max, Simón, Nala        | Atiende Rocky (9:00–9:20)|
+| 80  | 9:20  | Termina Rocky. No hay urgencias       | –                  | Max, Simón, Nala        | Atiende Max (9:20–9:40)  |
+| 100 | 9:40  | Termina Max                           | –                  | Simón, Nala             | Atiende Simón (9:40–10:00)|
+| 120 | 10:00 | Termina Simón                         | –                  | Nala                    | Atiende Nala (10:00–10:20)|
+
+### Resultado manual
+
+| Mascota | Tipo    | Llegada | Atención | Espera (min) |
+|---------|---------|---------|----------|--------------|
+| Toby    | General | 8:00    | 8:00     | 0            |
+| Luna    | Urgencia| 8:10    | 8:20     | 10           |
+| Kira    | Urgencia| 8:25    | 8:40     | 15           |
+| Rocky   | Urgencia| 9:00    | 9:00     | 0            |
+| Max     | General | 8:05    | 9:20     | 75           |
+| Simón   | General | 8:20    | 9:40     | 80           |
+| Nala    | General | 8:40    | 10:00    | 80           |
+
+**Promedios:**
+- Urgencias: (10 + 15 + 0) / 3 = **8,33 min**
+- Generales: (0 + 75 + 80 + 80) / 4 = **58,75 min**
+
+**Verificación de reglas:**
+- Ninguna mascota se atiende antes de su llegada.
+- Max, Simón y Nala (generales) no se atienden mientras haya urgencias esperando: Kira entra a las 8:40 antes que Max, y Rocky a las 9:00 antes que cualquier general.
+- Dentro de cada tipo se respeta el orden de llegada: Luna → Kira → Rocky; Toby → Max → Simón → Nala.

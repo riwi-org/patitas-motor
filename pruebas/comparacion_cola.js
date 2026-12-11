@@ -12,7 +12,7 @@ const turnos = Array.from({ length: N }, (_, i) => ({
 
 console.log(`Medición con ${N.toLocaleString('es-CO')} turnos\n`);
 
-// --- Cola enlazada ---
+// cola enlazada
 const cola = new Cola();
 console.time('Cola enlazada: encolar');
 for (const t of turnos) cola.encolar(t);
@@ -22,7 +22,7 @@ console.time('Cola enlazada: desencolar');
 for (let i = 0; i < N; i++) cola.desencolar();
 console.timeEnd('Cola enlazada: desencolar');
 
-// --- Arreglo con push y shift ---
+// push y shift
 const arreglo = [];
 console.time('Arreglo: push');
 for (const t of turnos) arreglo.push(t);
