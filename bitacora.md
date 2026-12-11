@@ -119,3 +119,24 @@ Convención: `C` = cabeza, `T` = cola. `null` marca el fin de la lista.
 | `aArreglo`          | O(n)        | Depende de `recorrer`                                         |
 | `estaVacia`         | O(1)        | Compara `cabeza` con `null`                                   |
 | `obtenerTamanio`    | O(1)        | Devuelve el contador `tamanio`                                |
+
+---
+
+## MiniReto 3: Complejidad de las operaciones de corrección
+
+| Método              | Mejor caso | Peor caso | Motivo                                                              |
+|---------------------|------------|-----------|---------------------------------------------------------------------|
+| `buscar`            | O(1)       | O(n)      | Depende de qué tan lejos esté el dato respecto a la cabeza          |
+| `insertarDespuesDe` | O(1)       | O(n)      | Buscar el nodo es O(n); la inserción en sí es O(1)                  |
+| `eliminar`          | O(1)       | O(n)      | Mejor caso: es la cabeza. Peor caso: la cola o no existe           |
+
+**Por qué eliminar la cola requiere recorrer la lista:**
+
+Cada nodo solo tiene una referencia hacia adelante (`siguiente`), no hacia atrás. Para eliminar la cola hay que:
+
+1. Cambiar `siguiente` del penúltimo nodo a `null`.
+2. Actualizar `cola` para que apunte al penúltimo nodo.
+
+Pero desde `cola` no hay forma de llegar al penúltimo nodo, porque nada apunta hacia atrás. La única manera de encontrarlo es partir de `cabeza` y avanzar hasta que el `siguiente` sea la cola. Eso es O(n).
+
+Una lista doblemente enlazada (cada nodo con `anterior` y `siguiente`) resolvería esto en O(1), a costa de más memoria y más referencias que mantener.

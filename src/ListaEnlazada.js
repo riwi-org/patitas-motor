@@ -35,7 +35,65 @@ class ListaEnlazada {
         return this;
     }
 
-    // Ejecuta callback(dato, indice) por cada elemento, en orden
+    // Devuelve el primer dato que cumple la condición, o null si no existe. O(n)
+    buscar(condicion) {
+        let actual = this.cabeza;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                return actual.dato;
+            }
+            actual = actual.siguiente;
+        }
+        return null;
+    }
+
+    // Inserta un dato después del primer nodo que cumple la condición.
+    // Devuelve true si insertó, false si no encontró el nodo. O(n)
+    insertarDespuesDe(condicion, dato) {
+        let actual = this.cabeza;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                const nuevo = new Nodo(dato);
+                nuevo.siguiente = actual.siguiente;
+                actual.siguiente = nuevo;
+                if (actual === this.cola) {
+                    this.cola = nuevo;
+                }
+                this.tamanio++;
+                return true;
+            }
+            actual = actual.siguiente;
+        }
+        return false;
+    }
+
+    // Elimina el primer nodo que cumple la condición y devuelve su dato,
+    // o null si no existe. O(n) en el peor caso
+    eliminar(condicion) {
+        let anterior = null;
+        let actual = this.cabeza;
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                if (anterior === null) {
+                    this.cabeza = actual.siguiente;   // caso 1: eliminar la cabeza
+                } else {
+                    anterior.siguiente = actual.siguiente; // casos 2 y 3: intermedio o cola
+                }
+                if (actual === this.cola) {
+                    this.cola = anterior;             // caso 3: eliminar la cola
+                }
+                const dato = actual.dato;
+                actual.siguiente = null;            // se corta el nodo eliminado
+                this.tamanio--;
+                return dato;
+            }
+            anterior = actual;
+            actual = actual.siguiente;
+        }
+        return null;
+    }
+
+    // Ejecuta callback(dato, indice) por cada elemento, en orden. O(n)
     recorrer(callback) {
         let actual = this.cabeza;
         let indice = 0;
@@ -46,7 +104,7 @@ class ListaEnlazada {
         }
     }
 
-    // Devuelve los datos en un arreglo (útil para pruebas)
+    // Devuelve los datos en un arreglo (útil para pruebas). O(n)
     aArreglo() {
         const resultado = [];
         this.recorrer((dato) => resultado.push(dato));
