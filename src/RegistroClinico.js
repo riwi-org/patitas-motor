@@ -23,6 +23,11 @@ class RegistroClinico {
     mascotas() {
         return [...this.historiales.keys()];
     }
+
+    // Elimina el historial completo de una mascota. Devuelve true si existía. O(1)
+    eliminarHistorial(mascota) {
+        return this.historiales.delete(mascota);
+    }
 }
 
 module.exports = RegistroClinico;

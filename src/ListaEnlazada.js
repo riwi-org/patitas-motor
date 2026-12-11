@@ -111,6 +111,61 @@ class ListaEnlazada {
         return resultado;
     }
 
+    // Elimina el dato en la posición indicada (0 = cabeza) y lo devuelve.
+    // Devuelve null si la posición no existe. O(n)
+    eliminarEn(indice) {
+        if (indice < 0 || indice >= this.tamanio) {
+            return null;
+        }
+        let anterior = null;
+        let actual = this.cabeza;
+        let i = 0;
+        while (i < indice) {
+            anterior = actual;
+            actual = actual.siguiente;
+            i++;
+        }
+        if (anterior === null) {
+            this.cabeza = actual.siguiente;
+        } else {
+            anterior.siguiente = actual.siguiente;
+        }
+        if (actual === this.cola) {
+            this.cola = anterior;
+        }
+        const dato = actual.dato;
+        actual.siguiente = null;
+        this.tamanio--;
+        return dato;
+    }
+
+    // Inserta el dato en la posición indicada (0 = cabeza). Devuelve false si
+    // la posición no es válida. O(n)
+    insertarEn(indice, dato) {
+        if (indice < 0 || indice > this.tamanio) {
+            return false;
+        }
+        if (indice === 0) {
+            this.agregarAlInicio(dato);
+            return true;
+        }
+        if (indice === this.tamanio) {
+            this.agregarAlFinal(dato);
+            return true;
+        }
+        let anterior = this.cabeza;
+        let i = 1;
+        while (i < indice) {
+            anterior = anterior.siguiente;
+            i++;
+        }
+        const nuevo = new Nodo(dato);
+        nuevo.siguiente = anterior.siguiente;
+        anterior.siguiente = nuevo;
+        this.tamanio++;
+        return true;
+    }
+
     estaVacia() {
         return this.cabeza === null;
     }

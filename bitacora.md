@@ -219,3 +219,51 @@ Convención: U = cola de urgencias, G = cola de generales, L = llegada.
 - Ninguna mascota se atiende antes de su llegada.
 - Max, Simón y Nala (generales) no se atienden mientras haya urgencias esperando: Kira entra a las 8:40 antes que Max, y Rocky a las 9:00 antes que cualquier general.
 - Dentro de cada tipo se respeta el orden de llegada: Luna → Kira → Rocky; Toby → Max → Simón → Nala.
+
+---
+
+## MiniReto 7: Pila y editor con deshacer y rehacer
+
+### Decisión: pila con nodos o con arreglo
+
+Elegí **nodos** (reutilizando `Nodo`) por tres razones:
+
+1. `push` de un arreglo es O(1) *amortizado*: de vez en cuando el motor reserva más memoria y copia todo. Con nodos, cada operación es O(1) en el peor caso.
+2. Mantiene la coherencia con las estructuras del motor, todas basadas en nodos.
+3. El tope es siempre la cabeza de la cadena, así que `apilar` y `desapilar` solo mueven una referencia.
+
+El costo es una referencia extra por elemento, algo irrelevante para este volumen de datos.
+
+### Traza de las dos pilas
+
+Convención: D = pila de deshacer, R = pila de rehacer. El tope aparece primero.
+`agr X` = acción de agregar X. `elim X` = acción de eliminar X.
+
+| Paso | Acción         | Historial de Lola        | D (deshacer)              | R (rehacer)        |
+|------|----------------|--------------------------|---------------------------|--------------------|
+| 0    | Estado inicial | []                       | []                        | []                 |
+| 1    | agregar A      | [A]                      | [agr A]                   | []                 |
+| 2    | agregar B      | [A, B]                   | [agr B, agr A]            | []                 |
+| 3    | eliminar A     | [B]                      | [elim A, agr B, agr A]    | []                 |
+| 4    | deshacer       | [A, B]                   | [agr B, agr A]            | [elim A]           |
+| 5    | deshacer       | [A]                      | [agr A]                   | [agr B, elim A]    |
+| 6    | rehacer        | [A, B]                   | [agr B, agr A]            | [elim A]           |
+| 7    | agregar C      | [A, B, C]                | [agr C, agr B, agr A]     | []                 |
+| 8    | rehacer        | [A, B, C] (sin efecto)   | [agr C, agr B, agr A]     | []                 |
+
+**Lectura de los pasos clave:**
+- Paso 4: se revierte `elim A` reinsertando A en la posición 0, y esa acción pasa a R.
+- Paso 5: se revierte `agr B` eliminando el último elemento. `agr B` queda encima de `elim A` en R.
+- Paso 7: `agregar C` es una acción nueva, así que R se vacía. `elim A` ya no se puede rehacer.
+- Paso 8: R está vacía, así que `rehacer` no hace nada.
+
+### Complejidad
+
+| Operación                | Complejidad | Motivo                                              |
+|--------------------------|-------------|-----------------------------------------------------|
+| Pila: apilar, desapilar, verTope, estaVacia, tamanio, vaciar | O(1) | Solo se mueve la referencia `cima` o se consulta un contador |
+| Editor.agregar           | O(1)        | Registrar al final (O(1)) y apilar la acción        |
+| Editor.eliminar          | O(n)        | Buscar la posición con `condicion` recorre la lista |
+| Editor.deshacer (de un agregar) | O(n)  | Eliminar en la posición indicada requiere recorrer hasta ella |
+| Editor.deshacer (de un eliminar) | O(n) | Reinsertar en una posición recorre la lista         |
+| Editor.rehacer          | Igual que la acción original | Reaplica la misma operación              |
