@@ -156,3 +156,26 @@ Sea n la cantidad de atenciones y k la posición consultada (de 1 a n).
 | Eliminar la primera        | O(1)           | O(n)           | En la lista basta con mover `cabeza`; en el arreglo hay que desplazar los demás elementos |
 
 **Conclusión:** la lista enlazada conviene cuando las operaciones frecuentes ocurren en los extremos (agregar al inicio, agregar al final, eliminar la primera), como sucede con el historial que se digitaliza desde papel. El arreglo conviene cuando se necesita acceder a una posición por índice, como "la atención número 5".
+
+---
+
+## MiniReto 5: Estado de la cola
+
+### Paso 1: encolar Lola, Toby y Mía
+
+    F ──► [Lola] ──► [Toby] ──► [Mía] ──► null
+                                 U ──────┘
+
+    Cambios: Lola entra en una cola vacía (F y U apuntan a ella).
+    Toby y Mía se enlazan al final: U.siguiente = nuevo, luego U = nuevo.
+
+### Paso 2: desencolar una vez (sale Lola)
+
+    F ──► [Toby] ──► [Mía] ──► null
+                       U ──────┘
+    (Lola queda desconectada y se descarta)
+
+    Cambios:
+    1. Se guarda el dato de F (Lola) para devolverlo.
+    2. F = F.siguiente (ahora apunta a Toby).
+    3. U no cambia, porque la cola sigue terminando en Mía.
