@@ -267,3 +267,35 @@ Convención: D = pila de deshacer, R = pila de rehacer. El tope aparece primero.
 | Editor.deshacer (de un agregar) | O(n)  | Eliminar en la posición indicada requiere recorrer hasta ella |
 | Editor.deshacer (de un eliminar) | O(n) | Reinsertar en una posición recorre la lista         |
 | Editor.rehacer          | Igual que la acción original | Reaplica la misma operación              |
+
+---
+
+## MiniReto 8: Patitas v0.2
+
+### Traza del error simulado
+
+El error ocurre al terminar la atención de Toby (08:20).
+
+| Paso | Acción                                  | Historial de Max | Historial de Toby (perro) | Pila deshacer (tope primero)     | Pila rehacer |
+|------|-----------------------------------------|------------------|---------------------------|----------------------------------|--------------|
+| 1    | Registrar "Control de vacunas" en Max   | [Control de vacunas] | []                    | [agr Max]                        | []           |
+| 2    | Detectar el error y deshacer            | []               | []                        | []                               | [agr Max]    |
+| 3    | Registrar "Control de vacunas" en Toby  | []               | [Control de vacunas]      | [agr Toby]                       | []           |
+
+Nota: en el paso 2, deshacer revierte una creación de historial. Por eso el historial de Max desaparece por completo y no queda una lista vacía.
+
+### Tabla de estructuras del motor
+
+| Estructura          | Principio            | Uso en Patitas                                         | Operaciones principales y complejidad |
+|---------------------|----------------------|--------------------------------------------------------|----------------------------------------|
+| Nodo                | Secuencial (base)    | Celda de listas, colas y pilas                         | Crear: O(1) |
+| ListaEnlazada       | Secuencial           | Historial clínico de cada mascota                      | agregarAlFinal, agregarAlInicio: O(1). buscar, insertarDespuesDe, eliminar, eliminarEn, insertarEn, recorrer: O(n) |
+| Cola                | FIFO                 | Turnos de urgencias y de consultas generales           | encolar, desencolar, verFrente, estaVacia, tamanio: O(1) |
+| Pila                | LIFO                 | Pilas de deshacer y rehacer del editor                 | apilar, desapilar, verTope, estaVacia, tamanio, vaciar: O(1) |
+| RegistroClinico     | Acceso por clave (Map) | Un historial por mascota                             | registrarAtencion: O(1) amortizado. obtenerHistorial, eliminarHistorial: O(1) promedio |
+| Recepcion           | FIFO con prioridad (dos colas) | Ordena la atención: urgencias primero        | registrarLlegada, llamarSiguiente: O(1) |
+| Editor              | Acciones reversibles (dos pilas LIFO) | Agregar, eliminar, deshacer, rehacer | agregar: O(1). eliminar, deshacer y rehacer: O(n), porque ubican o reinsertan una posición en la lista |
+
+### Verificación frente al cálculo manual
+
+Las esperas y horas de atención coinciden con la traza manual del MiniReto 6: urgencias 8,33 min y generales 58,75 min.
