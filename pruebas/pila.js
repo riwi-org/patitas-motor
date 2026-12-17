@@ -1,5 +1,5 @@
 const assert = require('assert');
-const Pila = require('../src/Pila');
+const Pila = require('../src/estructuras/Pila');
 
 // Caso 0: pila vacía
 const p = new Pila();

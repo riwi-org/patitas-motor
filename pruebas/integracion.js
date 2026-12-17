@@ -1,6 +1,6 @@
 const assert = require('assert');
 const { simularManana, llamarConSeguridad, MENSAJE_SIN_ESPERA } = require('../src/simulacion');
-const Recepcion = require('../src/Recepcion');
+const Recepcion = require('../src/dominio/Recepcion');
 
 // Motivos del historial de una clave, en orden
 const motivosDe = (registro, clave) =>

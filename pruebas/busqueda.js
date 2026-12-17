@@ -5,7 +5,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango,
-} = require('../src/catalogo');
+} = require('../src/dominio/catalogo');
 
 // Caso 1: servicio de nivel superior en la jerarquía (Consultas > Consulta general)
 assert.deepStrictEqual(buscarServicio(catalogo, 'Consulta general'), { nombre: 'Consulta general', precio: 60000 });

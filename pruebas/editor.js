@@ -1,5 +1,5 @@
 const assert = require('assert');
-const Editor = require('../src/Editor');
+const Editor = require('../src/dominio/Editor');
 
 const LOLA = 'Lola (gata)';
 const A = { fecha: '02/02', motivo: 'Vacunación anual', veterinario: 'Dra. Ríos', costo: 85000 };

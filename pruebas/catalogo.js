@@ -1,5 +1,5 @@
 const assert = require('assert');
-const { catalogo, contarServicios, profundidad } = require('../src/catalogo');
+const { catalogo, contarServicios, profundidad } = require('../src/dominio/catalogo');
 
 // Caso 1: conteo con el catálogo original
 assert.strictEqual(contarServicios(catalogo), 9, 'El catálogo original debe tener 9 servicios');

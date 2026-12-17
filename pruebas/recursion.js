@@ -30,7 +30,7 @@ for (const mascota of registro.mascotas()) {
 }
 
 // Lista vacía: todos los casos base
-const vacia = new (require('../src/ListaEnlazada'))();
+const vacia = new (require('../src/estructuras/ListaEnlazada'))();
 assert.strictEqual(vacia.tamanioRecursivo(), 0);
 assert.strictEqual(vacia.costoTotalRecursivo(), 0);
 assert.strictEqual(vacia.buscarRecursivo(condicion), null);
