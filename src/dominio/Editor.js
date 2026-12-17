@@ -1,4 +1,4 @@
-const Pila = require('./Pila');
+const Pila = require('../estructuras/Pila');
 const RegistroClinico = require('./RegistroClinico');
 
 // Devuelve la posición del primer dato que cumple la condición, o -1

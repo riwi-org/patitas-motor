@@ -457,3 +457,27 @@ Nota: la versión iterativa de `imprimirAlReves` necesita una pila explícita (l
 | imprimirAlReves | Recursiva       | Es el caso donde la recursión expresa mejor el orden inverso. El historial de una mascota tiene decenas de atenciones, muy lejos del límite de la pila, así que el riesgo es nulo en el uso real |
 
 Las versiones recursivas se conservan como referencia y para pruebas. Si el motor alguna vez necesitara listas de miles de nodos, `imprimirAlReves` debería cambiarse por la versión con `Pila`.
+
+## Cierre: resumen de los 12 MiniRetos
+
+| MiniReto | Qué construí | Estructura elegida | Por qué |
+|---|---|---|---|
+| 1. La consulta cero | Nodo y recorrido de tres atenciones | Nodos enlazados | Base de todas las demás estructuras |
+| 2. Historial como lista | `ListaEnlazada` con cabeza y cola | Lista enlazada | Inserción O(1) al inicio y al final |
+| 3. Corregir el historial | Buscar, insertar después de un nodo, eliminar | Lista enlazada | Corrección en cualquier posición sin mover elementos |
+| 4. Patitas v0.1 | `RegistroClinico` y reporte | Map de listas | Acceso directo al historial por nombre de mascota |
+| 5. Sala de espera | `Cola` FIFO | Cola enlazada | Desencolar en O(1), a diferencia de `shift()` |
+| 6. Urgencias primero | `Recepcion` con dos colas y simulación | Dos colas FIFO | La prioridad se resuelve con dos colas sin reordenar |
+| 7. Deshacer y rehacer | `Pila` y `Editor` | Dos pilas LIFO | Lo último deshecho es lo primero que se rehace |
+| 8. Patitas v0.2 | Simulación integrada y corrección del error | Integración de todas | Un error se corrige con deshacer sin dejar el historial cortado |
+| 9. Catálogo anidado | Conteo, listado y profundidad recursivos | Árbol con recursión | La jerarquía se recorre naturalmente con llamadas recursivas |
+| 10. Rutas y paquetes | Búsqueda con ruta, precio de paquete, rango | Árbol con recursión | El descuento se aplica una vez, separando la suma del descuento |
+| 11. Historial recursivo | Versiones recursivas de la lista | Lista con recursión (comparada) | Se conserva la iterativa salvo `imprimirAlReves`; el límite de la pila queda medido |
+| 12. Patitas v1.0 | Demostración, pruebas y documentación | Todas | Cada estructura resuelve el problema que mejor encaja |
+
+### Lecciones de la semana
+
+- Antes de programar, dibujar las referencias evita la mayoría de los errores en listas.
+- Separar la suma recursiva del descuento evita aplicarlo varias veces.
+- Un límite medido (la pila de llamadas) vale más que un límite supuesto.
+- Un arreglo con `push` y `shift` puede ser más rápido de lo que predice la teoría, pero la cola enlazada tiene un costo predecible.
