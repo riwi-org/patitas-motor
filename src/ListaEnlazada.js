@@ -165,7 +165,26 @@ class ListaEnlazada {
         this.tamanio++;
         return true;
     }
+    // Recursivo. O(n) tiempo, O(n) pila de llamadas
+    tamanioRecursivo() {
+        return contarDesde(this.cabeza);
+    }
 
+    // Recursivo. Suma el campo costo de cada atención. O(n) tiempo, O(n) pila
+    costoTotalRecursivo() {
+        return costoDesde(this.cabeza);
+    }
+
+    // Recursivo. Devuelve el primer dato que cumple la condición, o null. O(n) tiempo, O(n) pila
+    buscarRecursivo(condicion) {
+        return buscarDesde(this.cabeza, condicion);
+    }
+
+    // Recursivo. Llama a mostrar con cada dato, de la más reciente a la más antigua.
+    // No usa arreglos ni pilas explícitas. O(n) tiempo, O(n) pila de llamadas
+    imprimirAlReves(mostrar = console.log) {
+        imprimirDesde(this.cabeza, mostrar);
+    }
     estaVacia() {
         return this.cabeza === null;
     }
@@ -174,5 +193,29 @@ class ListaEnlazada {
         return this.tamanio;
     }
 }
+// Cuenta los nodos desde el nodo dado hasta el final
+function contarDesde(nodo) {
+    if (nodo === null) return 0;
+    return 1 + contarDesde(nodo.siguiente);
+}
 
+// Suma el costo de los nodos desde el nodo dado
+function costoDesde(nodo) {
+    if (nodo === null) return 0;
+    return nodo.dato.costo + costoDesde(nodo.siguiente);
+}
+
+// Devuelve el primer dato que cumple la condición, desde el nodo dado
+function buscarDesde(nodo, condicion) {
+    if (nodo === null) return null;
+    if (condicion(nodo.dato)) return nodo.dato;
+    return buscarDesde(nodo.siguiente, condicion);
+}
+
+// Llama a mostrar primero con el resto de la lista y luego con el dato actual
+function imprimirDesde(nodo, mostrar) {
+    if (nodo === null) return;
+    imprimirDesde(nodo.siguiente, mostrar);
+    mostrar(nodo.dato);
+}
 module.exports = ListaEnlazada;

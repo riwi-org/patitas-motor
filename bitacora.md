@@ -405,3 +405,55 @@ El error es que el 10 % se aplicó dos veces a Esterilización y Limpieza dental
 | buscarServicio                         | "Peluquería"             | null                                        |
 | precioPaquete                          | Cirugías                 | 702.000 (780.000 − 10 %)                    |
 | serviciosEnRango                       | 80.000 a 150.000         | Consulta a domicilio, Dermatología, Cardiología, Con anestesia, Triple felina |
+
+## MiniReto 11: Recursión sobre la lista enlazada
+
+Una lista es un nodo seguido de otra lista más pequeña. Eso define el caso base y la reducción:
+
+- **Caso base:** el nodo es `null` (la lista está vacía).
+- **Reducción:** pasar a `nodo.siguiente`.
+- **Combinación:** depende de la operación.
+
+| Operación           | Caso base      | Combinación                                  |
+|---------------------|----------------|----------------------------------------------|
+| tamanioRecursivo    | `null` → 0     | 1 + tamaño del resto                         |
+| costoTotalRecursivo | `null` → 0     | costo del nodo + costo del resto             |
+| buscarRecursivo     | `null` → null  | si el nodo cumple, devolverlo; si no, buscar en el resto |
+| imprimirAlReves     | `null` → nada  | imprimir el resto primero y luego el nodo actual |
+
+### Por qué la pila de llamadas hace el trabajo de invertir
+
+En `imprimirAlReves`, cada llamada se queda en espera de su resto. Cuando `imprimirDesde(nodo)` llama a `imprimirDesde(nodo.siguiente)`, la llamada actual no termina: su marco (el nodo y la línea donde quedó) se guarda en la pila de llamadas. Las llamadas se apilan desde la cabeza hasta el último nodo. Al llegar a `null`, la pila empieza a desapilarse, y cada marco ejecuta su `callback` después de que volvió el resto. Así el último nodo se imprime primero, sin ningún arreglo ni pila explícita. El orden inverso lo produce la propia pila de llamadas.
+
+El costo de esto: la pila tiene un marco por nodo, así que usa memoria proporcional a n.
+
+## Desbordamiento y comparación
+
+### Desbordamiento con 100.000 nodos
+
+- **Resultado:** `tamanioRecursivo()` lanza `RangeError: Maximum call stack size exceeded`.
+- **Causa:** cada llamada recursiva ocupa un marco en la pila de llamadas. Con 100.000 nodos hay 100.000 marcos pendientes antes de que empiece a devolver valores. El motor de JavaScript tiene un tamaño máximo para esa pila, y se supera mucho antes de llegar a 100.000.
+- **Límite medido en mi equipo:** [completar con el valor de `pruebas/desbordamiento.js`] nodos. Versión de Node.js: [completar].
+- **Versión iterativa:** `obtenerTamanio()` devuelve 100.000 sin problema, porque un `while` reutiliza una sola variable y no crece la pila.
+
+### Tabla comparativa (n = cantidad de nodos)
+
+| Operación           | Iterativa: tiempo | Iterativa: memoria | Recursiva: tiempo | Recursiva: memoria (pila) |
+|---------------------|-------------------|--------------------|-------------------|---------------------------|
+| tamanio             | O(1) con contador; O(n) contando | O(1)  | O(n)              | O(n)                      |
+| costoTotal          | O(n)              | O(1)               | O(n)              | O(n)                      |
+| buscar              | O(n) peor caso    | O(1)               | O(n) peor caso    | O(n)                      |
+| imprimirAlReves     | O(n)              | O(n) con una pila explícita (Pila) | O(n) | O(n) de pila de llamadas  |
+
+Nota: la versión iterativa de `imprimirAlReves` necesita una pila explícita (la clase `Pila` del MiniReto 7) o un arreglo para invertir el orden, así que su memoria es O(n), igual que la recursiva. La diferencia es que la recursiva usa la pila del lenguaje, que tiene un límite fijo.
+
+### Decisión: versión oficial de cada operación
+
+| Operación       | Versión oficial | Justificación |
+|-----------------|-----------------|---------------|
+| tamanio         | Iterativa (`obtenerTamanio`, con contador) | O(1), sin límite de profundidad |
+| costoTotal      | Iterativa       | Usa O(1) de memoria; la recursiva gasta O(n) sin ninguna ventaja |
+| buscar          | Iterativa       | Se detiene igual de pronto y no tiene riesgo de desbordamiento |
+| imprimirAlReves | Recursiva       | Es el caso donde la recursión expresa mejor el orden inverso. El historial de una mascota tiene decenas de atenciones, muy lejos del límite de la pila, así que el riesgo es nulo en el uso real |
+
+Las versiones recursivas se conservan como referencia y para pruebas. Si el motor alguna vez necesitara listas de miles de nodos, `imprimirAlReves` debería cambiarse por la versión con `Pila`.
