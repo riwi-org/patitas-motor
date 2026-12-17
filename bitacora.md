@@ -339,3 +339,69 @@ Categoría "Cirugías": 0 servicios directos y dos subcategorías (Esterilizaci�
     retorna 3                                        pila: []
 
 Profundidad máxima de la pila: 2 marcos (Cirugías más una subcategoría).
+
+## MiniReto 10: Diseño de búsquedas y cálculos
+
+### buscarServicio(categoria, nombre)
+
+- **Caso base:** la categoría no tiene subcategorías y ninguno de sus servicios tiene ese nombre. Devuelve `null`.
+- **Reducción:** cada subcategoría es una categoría más pequeña.
+- **Combinación:** revisar los servicios directos. Si alguno coincide, devolverlo sin seguir. Si no, probar cada subcategoría y devolver la primera coincidencia que no sea `null`.
+- **Retorno temprano:** en cuanto una llamada encuentra el servicio, retorna y las ramas restantes no se visitan.
+
+### rutaDeServicio(categoria, nombre)
+
+- **Caso base:** igual que buscar, pero devuelve `null` en lugar de un servicio.
+- **Reducción:** cada subcategoría, pasando como parámetro la ruta acumulada hasta el nodo actual.
+- **Combinación:** si el servicio está entre los directos, la ruta es `[...prefijo, nombreCategoria, nombreServicio]`. Si una rama devuelve una ruta, se propaga sin cambios.
+- **Papel de la ruta:** se construye de arriba hacia abajo. Cada llamada agrega su propio nombre antes de descender.
+
+### precioPaquete(categoria)
+
+- **Caso base:** sin subcategorías, la suma es la de sus servicios directos.
+- **Reducción:** sumar el precio bruto de cada subcategoría.
+- **Combinación:** `suma bruta de servicios directos + suma bruta de subcategorías`. El descuento se aplica una sola vez, en la función principal, sobre el total.
+- **Separación:** `sumaBruta` es la función recursiva auxiliar y `precioPaquete` aplica el 10 % sobre el resultado.
+
+### serviciosEnRango(categoria, min, max)
+
+- **Caso base:** sin subcategorías, devuelve los servicios directos que cumplen el rango.
+- **Reducción:** cada subcategoría.
+- **Combinación:** se acumulan los resultados en un arreglo que se pasa por parámetro, así no hay que combinar arreglos en cada nivel.
+
+### Traza de precioPaquete(Cirugías)
+
+    precioPaquete(Cirugías)
+      sumaBruta(Cirugías)
+        directos = 0
+        sumaBruta(Esterilización) = 280000 + 350000 = 630000
+        sumaBruta(Limpieza dental) = 150000
+        total bruto = 780000
+      descuento = 780000 × 0.10 = 78000
+    resultado = 780000 − 78000 = 702000
+
+## Error común: aplicar el descuento en cada llamada
+
+Implementación incorrecta:
+
+    precioPaquete(cat) = (servicios directos + Σ precioPaquete(sub)) × 0.9
+
+Con Cirugías:
+
+    Esterilización: (280000 + 350000) × 0.9 = 567000
+    Limpieza dental: 150000 × 0.9 = 135000
+    Cirugías: (0 + 567000 + 135000) × 0.9 = 631800
+
+Resultado incorrecto: 631.800. Resultado correcto: 702.000.
+
+El error es que el 10 % se aplicó dos veces a Esterilización y Limpieza dental: primero en su propia llamada y otra vez en la de Cirugías. Cada descuento parcial se reduce de nuevo al subir por la recursión. Con tres niveles, el descuento se aplica tantas veces como niveles tenga la rama. La solución es separar la suma recursiva del descuento, como hace el diseño de arriba.
+
+## Resultados
+
+| Función                                | Entrada                  | Resultado esperado                          |
+|----------------------------------------|--------------------------|---------------------------------------------|
+| rutaDeServicio                         | "Gata"                   | ["Patitas", "Cirugías", "Esterilización", "Gata"] |
+| rutaDeServicio                         | "Peluquería"             | null                                        |
+| buscarServicio                         | "Peluquería"             | null                                        |
+| precioPaquete                          | Cirugías                 | 702.000 (780.000 − 10 %)                    |
+| serviciosEnRango                       | 80.000 a 150.000         | Consulta a domicilio, Dermatología, Cardiología, Con anestesia, Triple felina |
